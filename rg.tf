@@ -1,0 +1,24 @@
+terraform {
+    required_providers {
+        azurerm = {
+        source  = "hashicorp/azurerm"
+        version = "~> 3.0"
+        }
+    }
+}
+provider "azurerm" {
+  features {}
+  subscription_id = "c3408e32-e222-42c2-8c6d-9edc55d79da8"
+}
+resource "azurerm_resource_group" "bsb1" {
+  name     = "rgtinku"
+  location = "East US"
+  
+}
+resource "azurerm_storage_account" "bsb1" {
+  name                     = "rgtinku"
+  resource_group_name      = azurerm_resource_group.bsb1.name
+  location                 = "East US"
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+}
